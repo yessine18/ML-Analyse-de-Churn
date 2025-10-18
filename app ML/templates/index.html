@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Machine Learning API</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+<body>
+    <h2>Prediction du churn des clients de banque</h2>
+    <form id="predictForm">
+        <label>Credit Score:</label> <input type="number" id="creditScore" required><br>
+        <label>Age:</label> <input type="number" id="age" required><br>
+        <label>Balance:</label> <input type="number" id="balance" required><br>
+        <label>Num Of Products:</label> <input type="number" id="numOfProducts" required><br>
+        <label>Estimated Salary:</label> <input type="number" id="estimatedSalary" required><br>
+        <button type="submit">Prédire</button>
+    </form>
+
+    <h3>Résultat:</h3>
+    <p id="result"></p>
+
+    <script>
+        document.getElementById("predictForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            let data = {
+    CreditScore: parseFloat(document.getElementById("creditScore").value),
+    Age: parseFloat(document.getElementById("age").value),
+    Balance: parseFloat(document.getElementById("balance").value),
+    NumOfProducts: parseFloat(document.getElementById("numOfProducts").value),
+    EstimatedSalary: parseFloat(document.getElementById("estimatedSalary").value)
+};
+
+
+            fetch('/predict', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            })
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById("result").innerText = 
+                    "Random Forest Prediction: " + data.prediction; // Updated key here
+
+});
+        });
+    </script>
+</body>
+</html>
